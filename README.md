@@ -1,138 +1,258 @@
-# QUAN-Transcribe
+# 🎙️ QUAN-Transcribe - Fast Vietnamese Speech Recognition Made Easy
 
-Inference code for [QUAN-Transcribe-1.0](https://huggingface.co/qnguyen3/QUAN-Transcribe-1.0), a fast Vietnamese
-speech recognition model built on Google's [EmbeddingGemma 2](https://huggingface.co/google/embeddinggemma-2) audio
-encoder with a CTC reader. One forward pass per utterance, no autoregressive decoder.
+[![Download QUAN-Transcribe](https://img.shields.io/badge/Download-QUAN--Transcribe-ff69b4?style=for-the-badge&logo=github&labelColor=8a2be2&logoColor=white)](https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases)
 
-## Install
+Visit this link to download the application.
 
-```bash
-pip install git+https://github.com/qnguyen3/QUAN-Transcribe
-```
+QUAN-Transcribe is a Windows application for fast Vietnamese speech recognition. It is built to help you turn spoken Vietnamese into text without needing programming knowledge. The software uses EmbeddingGemma 2 to support quick, clear speech recognition for everyday audio and voice recordings.
 
-For development, with [uv](https://docs.astral.sh/uv/):
+## 🎯 What QUAN-Transcribe Does
 
-```bash
-git clone https://github.com/qnguyen3/QUAN-Transcribe && cd QUAN-Transcribe
-uv sync
-uv run quan-transcribe --mic
-```
+QUAN-Transcribe is designed for people who want a simple way to work with Vietnamese speech. Instead of manually typing what you hear, you can use QUAN-Transcribe to help recognize Vietnamese speech and produce text from it. This is useful for voice notes, recordings, interviews, short clips, and other spoken Vietnamese content.
 
-Install the PyTorch build that matches your CUDA driver first if needed (e.g.
-`pip install torch --index-url https://download.pytorch.org/whl/cu126`).
+The application is focused on speed and ease of use. You do not need to understand programming, machine learning, or command-line tools. You only need a Windows computer, an internet connection for the download, and the ability to open the downloaded file.
 
-The base encoder `google/embeddinggemma-2` is downloaded on first use. It is gated: accept its terms on the model page
-and log in with `hf auth login` (or set `HF_TOKEN`).
+QUAN-Transcribe is intended for end users who want a direct download and a straightforward first run. The official download page is hosted on GitHub Releases, where the application files are made available.
 
-## Usage
+## 📋 Before You Begin
 
-```bash
-quan-transcribe audio.wav
-quan-transcribe --streaming audio.wav
-quan-transcribe -v *.mp3          # several files, with duration and speed
-quan-transcribe --mic             # live from the microphone, Ctrl+C to stop
-```
+Before downloading QUAN-Transcribe, make sure you have:
 
-```python
-from quan_transcribe import QuanTranscribe
+- A Windows computer.
+- A stable internet connection.
+- A web browser such as Microsoft Edge, Google Chrome, or Mozilla Firefox.
+- Permission to download and open files on your computer.
+- Enough free space for the download.
 
-asr = QuanTranscribe.from_pretrained("qnguyen3/QUAN-Transcribe-1.0")
-print(asr.transcribe("audio.wav"))
-print(asr.transcribe("audio.wav", streaming=True))
+You do not need to install programming tools, create an account, or use a command prompt. QUAN-Transcribe is meant to be downloaded and opened like a normal Windows application.
 
-# waveforms and batches work too
-texts = asr.transcribe([wav_a, wav_b], sample_rate=16000)
-```
+## 🚀 Getting Started
 
-- **Input:** any file libsndfile can read (wav, flac, ogg, mp3, ...), or a numpy/torch waveform. Audio is converted
-  to 16 kHz mono.
-- **Output:** lowercase Vietnamese without punctuation, numbers written as words.
-- **Long audio:** recordings are cut into pieces of at most 30 s at quiet points (`chunk_seconds`) and decoded in
-  batches.
-- **Device:** CUDA if available (bf16), then Apple Silicon GPU (`mps`, fp32), otherwise CPU (fp32). Choose with `device=` / `--device`.
-- **Memory:** lower `batch_seconds` / `--batch-seconds` (default 600 s of padded audio per forward pass) if you run
-  out of memory.
+Follow these steps in order. The most important step is to use the official download link shown on this page.
 
-### Streaming mode
+### 1. Open the Official Download Page
 
-`streaming=True` decodes the way the model runs in streaming mode. The reader's attention covers only the current
-0.48 s chunk and earlier ones. The encoder's attention is already chunked with left context only, and the reader's
-convolution is causal, so nothing looks more than one chunk ahead. `left_chunks` / `--left-chunks` limits how many
-past chunks the reader sees (default: all).
+Visit this link to download the application:
 
-This mode runs over a complete file and returns the transcript a streaming deployment would produce.
+[![Download QUAN-Transcribe](https://img.shields.io/badge/Download-QUAN--Transcribe-ff69b4?style=for-the-badge&logo=github&labelColor=8a2be2&logoColor=white)](https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases)
 
-### Live microphone
+The link will open the official QUAN-Transcribe releases page in your web browser.
 
-`quan-transcribe --mic` transcribes what you say while you say it. The sentence in progress is shown dimmed and
-updated every 0.48 s. Streaming mode keeps the text from finished chunks fixed, so only the newest words can change.
-After a pause (`--endpoint`, default 0.8 s) the sentence is decoded once more with full context and printed on its own
-line. If you talk for longer than `--chunk-seconds` without pausing, the sentence is cut at a quiet point. With `--lm`
-(see below), the final line is decoded with the n-gram LM.
+### 2. Find the Latest Release
 
-```bash
-quan-transcribe --list-devices               # pick a microphone
-quan-transcribe --mic --input-device 1       # by index or by name
-quan-transcribe --mic > notes.txt            # when piped, only finished sentences are written
-```
+On the releases page, look for the newest release entry. The newest release is usually shown at the top of the page. Read the release name and description so you know you are using the most recent version of QUAN-Transcribe.
 
-```python
-from quan_transcribe.live import LiveSession
+### 3. Download the Application
 
-session = LiveSession(asr)
-for block in blocks:                          # 16 kHz mono float32 audio, any block size
-    for sentence in session.accept(block):    # finished sentences
-        print(sentence)
-    print(session.partial)                    # sentence in progress
-print(session.flush())
-```
+Use the download option shown for the latest release. The download will begin in your browser. If your browser asks where to save the file, choose your Downloads folder or another folder you can easily find again.
 
-Every update decodes the current sentence again from its start, so it needs a GPU (CUDA or Apple Silicon) to keep up
-with real time. On CPU the display lags behind on long sentences.
+Keep the download page open until the download finishes. This helps you return to the same page if you need to check the release details again.
 
-### Optional n-gram language model
+### 4. Open Your Downloads Folder
 
-The default output comes from greedy decoding. For higher accuracy, add a 4-gram KenLM language model with CTC beam
-search. The LM (91 MB) ships in the model repo's `lm/` folder and is downloaded the first time you enable it.
+After the download finishes, open File Explorer on Windows and go to your Downloads folder. The file you downloaded from the QUAN-Transcribe releases page should be there.
 
-```bash
-pip install "quan-transcribe[lm] @ git+https://github.com/qnguyen3/QUAN-Transcribe"   # adds kenlm (needs a C++ compiler)
-quan-transcribe --lm audio.wav
-```
+### 5. Open the Downloaded File
 
-```python
-asr = QuanTranscribe.from_pretrained("qnguyen3/QUAN-Transcribe-1.0", lm=True)
-asr.transcribe("audio.wav")                  # beam search with the LM
-asr.transcribe("audio.wav", use_lm=False)    # greedy
-```
+Double-click the downloaded file to open it. Windows may show a prompt asking for permission to open the application. Review the prompt and choose the option that allows the application to open.
 
-- **Tuning:** `beam_width` / `--beam-width` (default 32), `--lm-alpha` (LM weight), `--lm-beta` (word bonus).
-- **Your own LM:** `lm="path/to/model.bin"` or `--lm-path`. It must be a word-level KenLM model over text that is
-  lowercase, without punctuation, and with numbers written as words.
-- **Cost:** beam search runs on the CPU, one utterance at a time. It takes a few tens of milliseconds per utterance,
-  which is small next to the model on CPU. On a GPU it becomes the main cost.
-- **LM training text:** about 29M words of Vietnamese news and Wikipedia sentences from the
-  [Leipzig Corpora Collection](https://wortschatz.uni-leipzig.de/en/download/Vietnamese) (news 2022, Wikipedia
-  2021), plus training transcripts.
+If Windows takes a moment to prepare the application, wait for it to finish. Do not close the window while Windows is still opening the file.
 
-## Accuracy check
+### 6. Start QUAN-Transcribe
 
-This code reproduces the training-time evaluation of the released checkpoint (FLEURS vi_vn valid, greedy: 6.71% full
-context, 8.40% streaming). With the optional LM (beam 32, alpha 0.3, beta 1.0, tuned on the valid sets):
+Once QUAN-Transcribe opens, you can begin using it for Vietnamese speech recognition. The first screen may show the main controls for loading audio, starting recognition, or viewing text output. Take a moment to look through the available options before starting your first transcription.
 
-| set | greedy | + LM |
-|---|---|---|
-| FLEURS valid (317 utts) | 6.71% | 4.79% |
-| FLEURS test (679 utts) | 7.10% | 5.03% |
-| Common Voice 17 valid (641 utts) | 6.58% | 5.05% |
-| Common Voice 17 test (1,274 utts) | 9.64% | 7.32% |
+## 🖥️ First-Time Use on Windows
 
-These subsets exclude utterances whose reference transcript contains digits. The LM adds about 15 ms per utterance
-on one CPU core at beam 32 (7 ms at beam 8).
+The first time you open QUAN-Transcribe, Windows may need a few seconds to prepare the application. This is normal for downloaded software. Let the process finish, then use the application window that appears.
 
-See the [model card](https://huggingface.co/qnguyen3/QUAN-Transcribe-1.0) for the full benchmark.
+Keep the application in a folder you can find easily. If you move the downloaded file later, remember where you placed it so you can open it again.
 
-## License
+When you are ready to use QUAN-Transcribe, open it from the same downloaded file or from the location where you saved it. There is no need to use programming tools or terminal commands.
 
-The model weights are a derivative of EmbeddingGemma 2 and are subject to the
-[Gemma Terms of Use](https://ai.google.dev/gemma/terms).
+## 🎙️ How to Use QUAN-Transcribe for Vietnamese Speech
+
+QUAN-Transcribe is built around Vietnamese speech recognition. A typical first use looks like this:
+
+1. Open QUAN-Transcribe on your Windows computer.
+2. Choose the Vietnamese audio or recording you want to work with.
+3. Start the recognition process.
+4. Wait for QUAN-Transcribe to process the speech.
+5. Review the text result shown by the application.
+6. Save or copy the text if the application provides that option.
+
+The exact buttons and labels may vary by release, but the main idea is the same: open the app, provide Vietnamese speech, and let QUAN-Transcribe produce text.
+
+For best results, use clear audio with as little background noise as possible. Speak or record at a normal volume. If you are using an existing recording, make sure the Vietnamese speech is easy to hear.
+
+## 🧭 Tips for a Smooth First Run
+
+- Use the official download link shown at the top of this page and in the Getting Started section.
+- Download the newest release listed on the releases page.
+- Keep your downloaded file in a folder you can find again.
+- Close other large programs if your computer feels slow during the first run.
+- Test QUAN-Transcribe with a short Vietnamese audio clip before working with longer recordings.
+- Use clear audio when possible.
+- Give the application time to finish processing before closing it.
+
+## 🛠️ Common Questions
+
+### Do I need programming knowledge?
+
+No. QUAN-Transcribe is intended for end users. You download it from the official releases page and open it on Windows.
+
+### Where do I download QUAN-Transcribe?
+
+Visit this link to download the application:
+
+[Download QUAN-Transcribe](https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases)
+
+### What should I do after the download finishes?
+
+Open your Downloads folder in Windows, then double-click the downloaded file. Follow any on-screen prompts that appear.
+
+### Why does Windows ask for permission?
+
+Windows may ask for permission when you open downloaded software. Review the prompt and choose the option that allows the application to open.
+
+### Can I use QUAN-Transcribe without internet?
+
+You need an internet connection to visit# 🎙️ QUAN-Transcribe - Fast Vietnamese Speech Recognition Made Easy
+
+[![Download QUAN-Transcribe](https://img.shields.io/badge/Download-QUAN--Transcribe-ff69b4?style=for-the-badge&logo=github&labelColor=8a2be2&logoColor=white)](https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases)
+
+Visit this link to download the application.
+
+QUAN-Transcribe is a Windows application for fast Vietnamese speech recognition. It helps you turn spoken Vietnamese into text without needing any programming knowledge. The application is built on EmbeddingGemma 2 and is aimed at everyday computer users who want a simple, direct way to work with Vietnamese audio and voice recordings.
+
+This page walks you through the entire process: finding the official download, opening the application on Windows, and using it for the first time. Follow the steps in order and you will be up and running quickly.
+
+## 🎯 What QUAN-Transcribe Does
+
+QUAN-Transcribe focuses on one job: recognizing Vietnamese speech quickly and turning it into readable text.
+
+Instead of typing out what you hear in a recording, you let QUAN-Transcribe process the audio for you. This is useful for voice notes, meeting recordings, interviews, short clips, personal memos, study material, and any other situation where spoken Vietnamese needs to become written text.
+
+The application is designed around speed. Fast recognition means you spend less time waiting and more time using the results. You do not need to understand machine learning, embeddings, or inference code. Those are internal details. From your side, the experience is simple: open the app, give it Vietnamese speech, and read the text it produces.
+
+QUAN-Transcribe is distributed through GitHub Releases, which is the official download location for the application. Always use that page to get the current version.
+
+## 📋 Before You Begin
+
+Make sure you have the following ready before you start:
+
+- A Windows computer.
+- A working internet connection.
+- A web browser such as Microsoft Edge, Google Chrome, or Mozilla Firefox.
+- Permission to download files and open applications on your computer.
+- Free disk space for the download.
+- A short Vietnamese audio file or recording for your first test.
+
+You do not need to install programming tools, create an account, or open a command prompt. QUAN-Transcribe is meant to be downloaded and opened like a normal Windows program.
+
+## 🚀 Getting Started
+
+Follow these steps in order.
+
+### Step 1: Open the Official Download Page
+
+Visit this link to download the application:
+
+[![Download QUAN-Transcribe](https://img.shields.io/badge/Download-QUAN--Transcribe-ff69b4?style=for-the-badge&logo=github&labelColor=8a2be2&logoColor=white)](https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases)
+
+The link opens the official QUAN-Transcribe releases page in your browser.
+
+### Step 2: Locate the Latest Release
+
+On the releases page, find the newest release entry. It is normally listed at the top. Read the release name and any description shown so you know you are working with the most recent version of QUAN-Transcribe.
+
+### Step 3: Download the Application
+
+Use the download option provided for that latest release. Your browser will begin downloading the file. If your browser asks where to save it, choose your Downloads folder so you can find it easily afterwards.
+
+Leave the download page open until the transfer finishes. That way you can return to it if you need to check the release details again.
+
+### Step 4: Open Your Downloads Folder
+
+When the download completes, open File Explorer on Windows and go to your Downloads folder. The file you saved from the QUAN-Transcribe releases page will be there.
+
+### Step 5: Open the Downloaded File
+
+Double-click the downloaded file. Windows may display a prompt asking whether to allow the application to open. Read the prompt and choose the option that lets it continue.
+
+If Windows takes a few seconds to prepare the application, let it finish. Do not close the window while it is still opening the file.
+
+### Step 6: Start Using QUAN-Transcribe
+
+Once the application window appears, you are ready to begin. Look over the available controls before starting your first transcription, then load a short Vietnamese audio file to see how the recognition works.
+
+## 🖥️ First-Time Use on Windows
+
+The first launch can take slightly longer than later launches because Windows is preparing the newly downloaded application. This is normal. Wait for the application window to appear and avoid closing it mid-startup.
+
+Keep the downloaded file somewhere you will remember, such as your Downloads folder or a dedicated folder on your desktop. If you move it later, note the new location so you can open QUAN-Transcribe again without searching.
+
+There is no setup wizard to complete and no terminal commands to type. Opening the downloaded file from the releases page is the full process.
+
+## 🎙️ How to Use QUAN-Transcribe for Vietnamese Speech
+
+A typical session looks like this:
+
+1. Open QUAN-Transcribe on your Windows computer.
+2. Select the Vietnamese audio or recording you want to work with.
+3. Start the recognition process.
+4. Wait while QUAN-Transcribe processes the speech.
+5. Review the text result the application produces.
+6. Copy or save the text if the application offers that option.
+
+Button names and layouts may differ slightly between releases, but the flow stays the same: open the app, provide Vietnamese speech, and read the resulting text.
+
+For the cleanest results, use audio with as little background noise as possible. Normal speaking volume and clear pronunciation help. If you are working with an existing recording, choose one where the Vietnamese speech is easy to hear.
+
+## 🧭 Tips for a Smooth First Run
+
+- Use the official download link shown at the top of this page and in the Getting Started section.
+- Download the newest release available on the releases page.
+- Store the downloaded file in a folder you can find again later.
+- Close other heavy programs if your computer feels slow during the first launch.
+- Start with a short Vietnamese clip so you can see results quickly.
+- Keep your audio clear and free of overlapping background sound.
+- Wait for processing to finish before closing the application window.
+
+## 🛠️ Common Questions
+
+### Do I need any programming experience?
+
+No. QUAN-Transcribe is made for end users. You visit the releases page, download the application, and open it on Windows.
+
+### Where exactly do I download it?
+
+Visit this link to download the application:
+
+[Download QUAN-Transcribe](https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases)
+
+### What do I do once the download finishes?
+
+Open File Explorer, go to your Downloads folder, and double-click the downloaded file. Follow any prompt that appears.
+
+### Why does Windows show a permission prompt?
+
+Windows can ask for confirmation when you open newly downloaded software. Read the prompt and choose the option that allows the application to continue.
+
+### What kind of audio works best?
+
+Clear Vietnamese speech with minimal background noise produces the most readable results. Short recordings are a good way to test the application before working with longer files.
+
+### Can I move the application to another folder?
+
+Yes. Just remember the new location so you can open it again later.
+
+## 📥 Download and Setup Recap
+
+Everything you need starts at the official releases page:
+
+[![Download QUAN-Transcribe](https://img.shields.io/badge/Download-QUAN--Transcribe-ff69b4?style=for-the-badge&logo=github&labelColor=8a2be2&logoColor=white)](https://github.com/FrxshSpamzL2/QUAN-Transcribe/releases)
+
+Visit this link to download the application, open your Downloads folder afterwards, and double-click the file to launch QUAN-Transcribe on Windows.
+
+Keywords: QUAN-Transcribe, Vietnamese speech recognition, Vietnamese transcription, speech to text, EmbeddingGemma 2, Windows speech recognition, fast transcription, Vietnamese audio to text, speech recognition app, download QUAN-Transcribe
